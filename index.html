@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Password Manager — Full Educational Project</title>
+  <link rel="stylesheet" href="1.css" />
+</head>
+<body>
+
+  <!-- ========== EXACT ORIGINAL CONTENT (first topic) ========== -->
+  <div id="password-info">
+
+    <h1 id="main-title">Understanding Password Security</h1>
+
+    <div class="section" id="intro">
+        <p>
+            This section explains what the analyzer checks and why those checks matter.
+            It’s a practical guide—short and focused on the things that actually make a password stronger or weaker.
+        </p>
+    </div>
+
+    <h2 class="section-title">Important Things to Know About Passwords</h2>
+
+    <div class="block" id="length">
+        <h3>1. Password Length</h3>
+        <p>The longer the password, the harder it is to brute-force.</p>
+        <p>Short passwords are often hopeless; anything under 8 characters can be cracked so quickly it might as well be public.</p>
+        <p>A safe minimum is around 12 characters. More is better when you can manage it.</p>
+    </div>
+
+    <div class="block" id="variety">
+        <h3>2. Variety of Characters Used</h3>
+        <p>A strong password isn’t just long — it mixes different types of characters:</p>
+        <ul>
+            <li>lowercase letters (a, b, c,...)</li>
+            <li>uppercase letters (A, B, C,...)</li>
+            <li>numbers (1, 2, 3, 4,...)</li>
+            <li>symbols (!, @, #, $, ...)</li>
+        </ul>
+        <p>Using only one type reduces the number of possible combinations and makes the password easier to attack.</p>
+    </div>
+
+    <div class="block" id="entropy">
+        <h3>3. Entropy (Unpredictability)</h3>
+        <p>Entropy measures how unpredictable a password is. More entropy means more randomness and longer cracking times.</p>
+        <p>As a rough guide:</p>
+        <ul>
+            <li>~20 bits → extremely weak</li>
+            <li>~40 bits → barely acceptable</li>
+            <li>60 bits or more → strong</li>
+            <li>80 bits or more → extremely hard to brute-force</li>
+        </ul>
+        <p>You don’t need to know the math—just think of entropy as “how painful this password is for a hacker.”</p>
+    </div>
+
+    <div class="block" id="common-passwords">
+        <h3>4. Common Password Check</h3>
+        <p>If your password appears on lists of common or leaked passwords, it’s unsafe by default.</p>
+        <p>Examples like <em>password123</em>, <em>name@123</em>, <em>qwerty</em>, <em>111111</em> or <em>iloveyou</em> are already in attackers’ lists.</p>
+        <p>This tool checks whether your password resembles commonly used or leaked passwords.</p>
+    </div>
+
+    <div class="block" id="repeated">
+        <h3>5. Repeated Characters</h3>
+        <p>Repeating the same character makes a password look long but predictable. Examples:</p>
+        <ul>
+            <li>aaaaaaa</li>
+            <li>bbbb1111</li>
+            <li>!!!!!</li>
+        </ul>
+        <p>Repeated segments reduce true randomness and weaken the password.</p>
+    </div>
+
+    <div class="block" id="sequences">
+        <h3>6. Sequential Patterns</h3>
+        <p>Sequences like:</p>
+        <ul>
+            <li>1234</li>
+            <li>abcd</li>
+            <li>9876</li>
+            <li>zyx</li>
+        </ul>
+        <p>These are predictable and easy to crack. Attack tools test them early.</p>
+    </div>
+
+    <div class="block" id="keyboard">
+        <h3>7. Keyboard Patterns</h3>
+        <p>Some passwords copy keyboard layout rather than randomness:</p>
+        <ul>
+            <li>qwerty</li>
+            <li>asdf</li>
+            <li>zxcv</li>
+        </ul>
+        <p>Since many people use these patterns, cracking tools check them first.</p>
+    </div>
+
+    <div class="block" id="crack-time">
+        <h3>8. Estimated Time to Crack</h3>
+        <p>This tool estimates how long brute-force might take at roughly one billion guesses per second.</p>
+        <p>It gives a realistic sense of whether a password is weak, average, or genuinely strong.</p>
+    </div>
+
+    <h2 class="section-title">What This Tool Doesn’t Do</h2>
+
+    <div class="block" id="limitations">
+        <ul>
+            <li>It does not store your passwords.</li>
+            <li>It does not send anything to a server.</li>
+            <li>It is not a full password manager.</li>
+            <li>It is not a substitute for tools like Bitwarden or 1Password.</li>
+        </ul>
+        <p>This is only a learning/testing tool, not a secure storage system.</p>
+    </div>
+
+    <h2 class="section-title">Tips for Creating Strong Passwords</h2>
+
+    <div class="block" id="tips">
+        <p>Good habits that make your passwords stronger:</p>
+        <ul>
+            <li>Use at least 12–16 characters.</li>
+            <li>Avoid personal info like birthdays or pet names.</li>
+            <li>Never reuse passwords across accounts.</li>
+            <li>Prefer passphrases made from unrelated words.</li>
+            <li>Add symbols or numbers in unpredictable positions.</li>
+        </ul>
+
+        <p><strong>A strong example:</strong></p>
+        <p><code>rabbit!candle$Orbit92</code></p>
+
+        <p><strong>A weak example:</strong></p>
+        <p><code>Rabbit123</code></p>
+    </div>
+
+    <h2 class="section-title">Quick Reference Notes</h2>
+
+    <div class="block" id="reference">
+        <p>Short definitions to remember:</p>
+        <ul>
+            <li><strong>Entropy</strong> — how unpredictable a password is.</li>
+            <li><strong>Brute-force attack</strong> — trying every combination.</li>
+            <li><strong>Dictionary attack</strong> — trying common words/lists.</li>
+            <li><strong>Character pool</strong> — types of characters used.</li>
+            <li><strong>Basic entropy formula</strong> — length × log₂(pool size).</li>
+        </ul>
+    </div>
+
+  </div>
+  <!-- ========== END EXACT ORIGINAL CONTENT ========== -->
+
+
+  <!-- ========== ADDED SECTIONS: Each topic below the original, VERY descriptive as requested ========== -->
+
+  <!-- 1) Password Manager UI (detailed explanation + UI demonstration) -->
+  <section id="pm-vault" class="topic">
+    <h2 class="topic-title">Password Manager UI — Vault (UI-Only Demo)</h2>
+
+    <p class="topic-desc">
+      This section explains the UI design decisions used in a minimal password manager. The goal is to show how to display stored items,
+      affordances for copying and revealing passwords, and how to provide a safe-looking interface without backend logic.
+      Everything here is local and for demonstration only.
+    </p>
+
+    <article class="topic-block">
+      <h3>Purpose and scope</h3>
+      <p>
+        The vault UI is designed to:
+      </p>
+      <ul>
+        <li>Present saved accounts in a scannable list (site, username, short actions).</li>
+        <li>Provide sensible defaults for actions: copy (quick), reveal (temporary), edit (in-place prompt).</li>
+        <li>Clearly indicate any risk or ephemeral state (e.g., reveal countdown, empty state).</li>
+      </ul>
+    </article>
+
+    <article class="topic-block">
+      <h3>Interaction details (what each control does)</h3>
+      <ul>
+        <li><strong>Copy</strong> — copies the stored password to the clipboard; show a brief “Copied” feedback.</li>
+        <li><strong>Reveal</strong> — replaces the button text temporarily with the password and shows a countdown. This avoids modal popups and keeps the flow inline.</li>
+        <li><strong>Edit</strong> — allows editing non-secret metadata like the username or site label. Passwords themselves should be edited cautiously; for demo we permit a quick prompt.</li>
+      </ul>
+      <p class="note">
+        Important: In production you would apply additional safeguards (e.g., require authentication before reveal, time-limited reveals, and remove copy-once behaviour).
+      </p>
+    </article>
+
+    <article class="topic-block">
+      <h3>HTML example (template)</h3>
+      <pre class="code">
+&lt;article class="vault-item" data-id="1"&gt;
+  &lt;div class="fav"&gt;G&lt;/div&gt;
+  &lt;div class="meta"&gt;
+    &lt;div class="site"&gt;Github&lt;/div&gt;
+    &lt;div class="user"&gt;you@dev.com&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="actions"&gt;
+    &lt;button class="btn copy" data-copy="G!tH#bP4ssw0rd"&gt;Copy&lt;/button&gt;
+    &lt;button class="btn reveal"&gt;Reveal&lt;/button&gt;
+    &lt;button class="btn ghost edit"&gt;Edit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+      </pre>
+      <p class="explain">
+        Keep class names straightforward: <code>vault-item</code>, <code>fav</code>, <code>meta</code>, <code>actions</code>. That makes the structure obvious to future developers.
+      </p>
+    </article>
+
+    <div class="topic-demo" id="vault-demo">
+      <!-- JS will render demo vault items here -->
+    </div>
+  </section>
+
+  <!-- 2) Password Strength Analyzer (very descriptive) -->
+  <section id="pm-analyzer" class="topic">
+    <h2 class="topic-title">Password Strength Analyzer — What it checks and why</h2>
+
+    <p class="topic-desc">
+      This tool inspects a password and reports three useful outputs:
+      <strong>entropy estimate</strong> (bits), a <strong>human label</strong> (Very weak → Very strong),
+      and a <strong>rough guess time</strong> expressed in human units. Use these as teaching signals, not absolute truths.
+    </p>
+
+    <article class="topic-block">
+      <h3>Checks performed</h3>
+      <ol>
+        <li><strong>Character classes</strong> — presence of lowercase, uppercase, digits, and symbols increases the character pool.</li>
+        <li><strong>Length</strong> — each added character multiplies the search space depending on pool size.</li>
+        <li><strong>Repeated sequences</strong> — runs like <code>aaaa</code> or <code>1111</code> reduce effective randomness.</li>
+        <li><strong>Common patterns</strong> — dictionary words, keyboard sequences and known leaked phrases lower the effective strength.</li>
+      </ol>
+    </article>
+
+    <article class="topic-block">
+      <h3>Why entropy matters</h3>
+      <p>
+        Entropy gives a single-number summary of unpredictability. Roughly, if bits = length * log2(pool), doubling bits makes cracking exponentially harder.
+        Humans can use entropy as a handy heuristic: target 60+ bits for good protection against large-scale brute forcing.
+      </p>
+    </article>
+
+    <article class="topic-block">
+      <h3>UI for the analyzer</h3>
+      <p>
+        The analyzer shows an input box, a horizontal strength meter (animated), an entropy readout, and a small explanation line.
+        Labels are plain English and avoid jargon where possible.
+      </p>
+      <div id="analyzer-demo" class="tool-box">
+        <input id="analyzer-input" class="input" type="password" placeholder="Type/paste password to analyze" />
+        <div class="meter">
+          <div class="meter-bar"><span id="analyzer-fill" class="meter-fill"></span></div>
+          <div id="analyzer-label" class="meter-text">—</div>
+        </div>
+        <div id="analyzer-info" class="muted small">Entropy: — bits | Guess time: —</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3) Password Generator Tool -->
+  <section id="pm-generator" class="topic">
+    <h2 class="topic-title">Password Generator — Options, trade-offs, and usage</h2>
+
+    <p class="topic-desc">
+      The generator creates passwords that follow the options you choose. Important considerations:
+      mixed character classes are stronger; longer is always better; ensure at least one character from each chosen class appears.
+    </p>
+
+    <article class="topic-block">
+      <h3>Options and their effects</h3>
+      <ul>
+        <li><strong>Length</strong> — primary driver of strength. Prefer 16+ for high-security accounts.</li>
+        <li><strong>Upper / Lower</strong> — including both increases pool size significantly.</li>
+        <li><strong>Numbers</strong> — adds variety and improves entropy modestly.</li>
+        <li><strong>Symbols</strong> — strong boost but beware services with character limits or disallowed characters.</li>
+      </ul>
+    </article>
+
+    <article class="topic-block">
+      <h3>Generator UI</h3>
+      <div id="gen-demo" class="tool-box">
+        <label class="row">
+          <span class="small muted">Length</span>
+          <input id="gen-range" type="range" min="6" max="64" value="16" />
+          <div id="gen-val" class="small">16</div>
+        </label>
+
+        <div class="opts">
+          <label><input id="g-upper" type="checkbox" checked /> Uppercase</label>
+          <label><input id="g-lower" type="checkbox" checked /> Lowercase</label>
+          <label><input id="g-num" type="checkbox" checked /> Numbers</label>
+          <label><input id="g-sym" type="checkbox" checked /> Symbols</label>
+        </div>
+
+        <div class="row" style="margin-top:8px;">
+          <button id="gen-generate" class="btn">Generate</button>
+          <button id="gen-copy" class="btn ghost">Copy</button>
+        </div>
+
+        <pre id="gen-output" class="generated">—</pre>
+      </div>
+    </article>
+
+    <article class="topic-block">
+      <h3>Good practices</h3>
+      <ul>
+        <li>Prefer generated passwords stored in a vetted password manager for long-term use.</li>
+        <li>When pasting to sites, watch out for invisible characters or browser autofill oddities.</li>
+        <li>For memorability, use passphrases of unrelated words rather than short random strings, unless you store them securely.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- 4) Password Experiment Sandbox -->
+  <section id="pm-sandbox" class="topic">
+    <h2 class="topic-title">Password Experiment Sandbox — Compare and learn</h2>
+
+    <p class="topic-desc">
+      This area lets you test a password, compare it to a generated one, and see which aspects reduce strength.
+      The sandbox is educational: it reports the changes in entropy and explains why one password is stronger than another.
+    </p>
+
+    <article class="topic-block">
+      <h3>What you can test</h3>
+      <ol>
+        <li>How adding symbols or numbers changes entropy.</li>
+        <li>How length compares to complexity (e.g., 20 lowercase vs 10 mixed).</li>
+        <li>How common sequences or repeated characters drag down effective strength.</li>
+      </ol>
+      <div id="sandbox-demo" class="tool-box">
+        <input id="sandbox-input" class="input" placeholder="Type a password to test" />
+        <div class="row" style="margin-top:8px;">
+          <button id="sandbox-analyze" class="btn">Analyze</button>
+          <button id="sandbox-compare" class="btn ghost">Compare with generated</button>
+        </div>
+        <div id="sandbox-output" class="muted small">Result: —</div>
+      </div>
+    </article>
+
+    <article class="topic-block">
+      <h3>Interpretation help</h3>
+      <p class="muted">
+        If a generated password has 30 more bits than your password, it is exponentially harder to crack — the difference is not linear.
+        Use the numeric delta to decide whether to accept a password or generate a stronger one.
+      </p>
+    </article>
+  </section>
+
+  <!-- 5) Breach Checker UI (local demo) -->
+  <section id="pm-breach" class="topic">
+    <h2 class="topic-title">Breach Checker — Local demo list (for learning)</h2>
+
+    <p class="topic-desc">
+      This section demonstrates how a breach checker UI works using a small built-in list of known weak/leaked passwords.
+      It is intentionally local and simplified — do not use it as a real breach checking service.
+    </p>
+
+    <article class="topic-block">
+      <h3>How it works (simple)</h3>
+      <ol>
+        <li>User enters a password into the local input.</li>
+        <li>The demo compares the input (exact match) against a tiny array of leaked strings.</li>
+        <li>If found, we display a clear warning; otherwise, we display a safe-but-not-guaranteed message.</li>
+      </ol>
+      <div id="breach-demo" class="tool-box">
+        <input id="breach-input" class="input" type="password" placeholder="Enter password to check locally" />
+        <div class="row" style="margin-top:8px;">
+          <button id="breach-check" class="btn">Check</button>
+          <button id="breach-clear" class="btn ghost">Clear</button>
+        </div>
+        <div id="breach-output" class="muted small">Status: —</div>
+      </div>
+      <p class="note">Reminder: for real checks use trusted APIs (and do it server-side or via hashed queries). This is for education only.</p>
+    </article>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-foot">
+    <p class="muted small">Project: educational demo. Everything runs locally. Do not paste your real master password here.</p>
+  </footer>
+
+  <!-- Script -->
+  <script src="1.js"></script>
+</body>
+</html>

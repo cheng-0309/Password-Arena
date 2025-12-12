@@ -1,0 +1,226 @@
+/* styles.css
+   Fixed / defensive CSS: vertical scroll only, no horizontal overflow,
+   readable typography, stacked topic flow, responsive breakpoints,
+   wrapping for pre/code, and tasteful micro-interactions.
+*/
+
+/* THEME / TOKENS */
+:root{
+  --bg: #061026;
+  --panel: #09121a;
+  --muted: #9fb0bd;
+  --text: #e9f2f8;
+  --accent: #42c7a0;
+  --accent-2: #58a6ff;
+  --glass: rgba(255,255,255,0.02);
+  --card-glow: rgba(64,186,160,0.06);
+  --radius: 14px;
+  --gap: 24px;
+  --content-max: 1000px;
+  --measure: 70ch; /* readable line width */
+  --ease: cubic-bezier(.2,.9,.25,1);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: 18px; /* base increased for readability */
+  line-height: 1.55;
+}
+
+/* ========== DEFENSIVE LAYOUT ========== */
+/* Force vertical-only scroll — prevents accidental horizontal overflow */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 36px 20px;
+  background: linear-gradient(180deg,#04101a 0%, var(--bg) 100%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; /* key fix */
+}
+
+/* Container centered and constrained */
+.pm-wrapper {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+/* Ensure all block-level panels are fluid and never force width */
+.topic, .block, #password-info, .vault-item, .tool-box, .tool-box > * {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden;
+  word-wrap: break-word;
+}
+
+/* Prevent any element from accidentally widening viewport (but don't force every element narrower) */
+img, table, pre, code, .generated {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Ensure <pre> and <code> wrap instead of expanding layout */
+pre, code {
+  white-space: pre-wrap;     /* wrap long lines */
+  word-break: break-word;    /* break long words/urls */
+  overflow-wrap: anywhere;
+}
+
+/* Base typography and measure */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+:focus { outline: none; box-shadow: 0 0 0 3px rgba(88,166,255,0.12); border-radius: 6px; }
+
+/* bigger, readable baseline */
+body {
+  font-family: var(--font-family, Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial);
+  font-size: 1rem; /* 18px from :root */
+  line-height: 1.55;
+}
+
+/* ========== ORIGINAL CONTENT STYLING ========== */
+/* Keep your original provided HTML readable and intact */
+#password-info{
+  background: transparent;
+  margin-bottom: var(--gap);
+  max-width: var(--measure);
+  font-size: 1.05rem;
+  letter-spacing: 0.1px;
+  word-break: break-word;
+}
+#password-info h1 { font-size: 2.1rem; margin:0 0 10px; font-weight:700; }
+.section-title { margin-top:22px; font-size:1.2rem; font-weight:700; color:var(--text); }
+.block { margin-top:12px; padding:14px; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); border-radius:10px; }
+.block h3 { margin:0 0 8px; font-size:1.05rem; }
+.block p, .block li { color:var(--muted); font-size:0.98rem; }
+
+/* ========== TOPIC PANELS: vertical stacked flow ========== */
+.topic {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(6,12,20,0.6), var(--panel));
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: var(--gap);
+  box-shadow: 0 10px 30px rgba(2,8,20,0.55);
+  transition: transform 350ms var(--ease), box-shadow 350ms var(--ease), background 350ms var(--ease), opacity 350ms var(--ease);
+  will-change: transform;
+  overflow: clip;
+  transform: translateY(6px);
+  opacity: 0;
+  animation: topic-entrance 420ms var(--ease) forwards;
+}
+@keyframes topic-entrance { to { transform: translateY(0); opacity: 1; } }
+.topic:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(2,8,20,0.7), 0 0 40px var(--card-glow); }
+
+/* topic header */
+.topic-title { margin:0 0 8px; font-size:1.35rem; font-weight:800; letter-spacing:0.2px; }
+.topic-desc { margin:0 0 14px; color:var(--muted); font-size:1rem; max-width:var(--measure); }
+
+/* topic content blocks */
+.topic-block { background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); padding:12px; border-radius:10px; margin-bottom:12px; }
+.topic-block h3 { margin:0 0 8px; font-size:1.02rem; }
+.topic-block p, .topic-block li { color:var(--muted); font-size:0.98rem; }
+
+/* ========== TOOLBOX - grid that collapses responsibly ========== */
+/* primary controls + status column pattern; will collapse to single column on small screens */
+.tool-box {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+}
+.tool-box > * { max-width: 100%; }
+
+@media (max-width: 820px) {
+  .tool-box { grid-template-columns: 1fr; }
+}
+
+/* controls row */
+.row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+/* BUTTONS */
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: #042024;
+  transition: transform 160ms var(--ease), box-shadow 200ms var(--ease), filter 160ms var(--ease);
+  box-shadow: 0 6px 18px rgba(4,30,20,0.25);
+}
+.btn:hover { transform: translateY(-3px); filter:brightness(1.04); }
+.btn:active { transform: translateY(0); filter:brightness(0.98); }
+
+.btn.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: none;
+}
+
+/* INPUTS */
+.input {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  color: var(--text);
+  font-size: 1rem;
+  width: 100%;
+}
+
+/* VAULT / ITEM */
+#vault-demo { display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+.vault-item {
+  display:flex; align-items:center; gap:12px; padding:12px; border-radius:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+  transition: background 250ms var(--ease), transform 250ms var(--ease);
+}
+.vault-item:hover { transform: translateY(-3px); background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); }
+.vault-item .fav { width:48px; height:48px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; background:var(--glass); font-size:1.05rem; }
+.vault-item .meta { flex:1; min-width:0; }
+.vault-item .site { font-weight:800; font-size:1.02rem; }
+.vault-item .user { color:var(--muted); margin-top:4px; word-break:break-all; }
+
+/* METER */
+.meter { display:flex; gap:12px; align-items:center; margin-top:6px; }
+.meter-bar { width: 100%; max-width: 340px; height: 12px; background: rgba(255,255,255,0.03); border-radius:999px; overflow:hidden; position:relative; }
+.meter-fill { position:absolute; left:0; top:0; bottom:0; width:0%; background: linear-gradient(90deg,var(--accent), var(--accent-2)); transition: width 420ms var(--ease); box-shadow: 0 6px 18px rgba(66,199,160,0.06) inset; }
+.meter-text { min-width:90px; text-align:right; color:var(--muted); font-size:0.98rem; }
+
+/* generated output and code blocks */
+.generated { padding:12px; border-radius:8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; background: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(255,255,255,0.01)); color:#dff6ef; overflow:auto; }
+
+/* code snippet visual */
+.code { background: rgba(0,0,0,0.14); padding:12px; border-radius:8px; overflow:auto; color:#dbeafe; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; }
+
+/* footer */
+.site-foot { text-align:center; margin-top:18px; color:var(--muted); font-size:0.95rem; }
+
+/* ================== RESPONSIVE ADJUSTMENTS ================== */
+@media (max-width: 1024px) {
+  :root { font-size: 17px; }
+  .meter-bar { max-width: 300px; }
+  .topic { padding:18px; }
+}
+
+@media (max-width: 720px) {
+  :root { font-size: 16px; line-height: 1.5; }
+  body { padding: 20px 14px; }
+  .topic { padding:14px; }
+  .topic-title { font-size:1.15rem; }
+  .tool-box { grid-template-columns: 1fr; }
+  .meter-bar { max-width: 240px; }
+  .vault-item { padding:10px; }
+  .btn { padding:9px 12px; }
+}
+
+@media (max-width: 420px) {
+  :root { font-size: 15px; }
+  #password-info h1 { font-size:1.6rem; }
+  .meter-bar { max-width: 170px; height:10px; }
+  .topic-desc, .topic-block p, .block p { font-size:0.95rem; }
+}
