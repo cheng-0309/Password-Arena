@@ -1,19 +1,4 @@
-/* app.js
-   Behavior for the full educational project.
-   - Keeps original content untouched (no changes to your HTML)
-   - Adds interactive behavior to the added sections:
-     * Vault (UI-only demo)
-     * Analyzer (entropy, label, guess time)
-     * Generator (configurable)
-     * Sandbox (compare)
-     * Breach checker (local demo list)
-   - Responsive behavior not required from JS; CSS handles layout. JS only handles tool logic.
-   - Comments are concise and human-friendly.
-*/
 
-/* ---------- Utilities ---------- */
-
-// Guess character pool size based on char classes present
 function guessPoolSize(pw) {
   let pool = 0;
   if (/[a-z]/.test(pw)) pool += 26;

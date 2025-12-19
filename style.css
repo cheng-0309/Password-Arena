@@ -1,10 +1,4 @@
-/* styles.css
-   Fixed / defensive CSS: vertical scroll only, no horizontal overflow,
-   readable typography, stacked topic flow, responsive breakpoints,
-   wrapping for pre/code, and tasteful micro-interactions.
-*/
 
-/* THEME / TOKENS */
 :root{
   --bg: #061026;
   --panel: #09121a;
